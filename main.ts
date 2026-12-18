@@ -1,5 +1,6 @@
 // LANTERNFALL — Suitbound Duel: a 5-warden card battler with suit chains,
-// relics and telegraphed AI. make.fun program/v1 entrypoint (Node 22).
+// relics and telegraphed AI, played with keyboard and mouse in Chrome.
+// make.fun program/v1 entrypoint (Node 22).
 // Copies game/ and screenshots/ beside this file into /output (or
 // MAKEFUN_OUTPUT_DIR outside the grader) and writes /output/dossier.json
 // with the vendored make.fun library, byte-for-byte deterministic.
