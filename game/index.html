@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LANTERNFALL — Suitbound Duel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0714;color:#f5ecd7;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;
+ background-image:radial-gradient(900px 500px at 50% -10%,#3b1d5e 0%,transparent 60%),radial-gradient(700px 420px at 85% 110%,#5e1d2b 0%,transparent 55%),radial-gradient(600px 400px at 8% 100%,#123a4d 0%,transparent 55%)}
+#app{max-width:1280px;margin:0 auto;padding:6px 16px 8px;min-height:720px;position:relative}
+button{font-family:inherit;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:26px;letter-spacing:4px;font-weight:bold;color:#ffd166;text-shadow:0 0 18px #ff9f1c88}
+.logo small{display:block;font-size:11px;letter-spacing:5px;color:#cbb8ff}
+.pill{background:#1d1233;border:1px solid #6d4fc2;border-radius:999px;padding:6px 14px;font-size:15px}
+.pill b{color:#ffd166}
+.fighter{display:flex;gap:14px;align-items:stretch;margin-top:6px}
+.portrait{width:118px;border-radius:16px;border:2px solid #ffd166;background:linear-gradient(160deg,#2a1650,#140a2a);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;box-shadow:0 0 24px #0009}
+.portrait .face{font-size:38px;line-height:1}
+.portrait .fname{font-size:12px;letter-spacing:1px;margin-top:6px;color:#ffe9b0}
+.bars{flex:1;background:#160d2acc;border:1px solid #4a3480;border-radius:16px;padding:10px 16px}
+.bars h2{font-size:21px;letter-spacing:2px}
+.bars .sub{color:#cbb8ff;font-size:13px;letter-spacing:2px}
+.hpwrap{display:flex;align-items:center;gap:12px;margin-top:6px}
+.hpbar{flex:1;height:20px;background:#2b0f1c;border:2px solid #000;border-radius:999px;overflow:hidden}
+.hpfill{height:100%;background:linear-gradient(90deg,#e63946,#ff7b54);transition:width .45s}
+.hpfill.me{background:linear-gradient(90deg,#2a9d4f,#7be495)}
+.hpnum{font-size:26px;font-weight:bold;min-width:118px}
+.stats{display:flex;gap:10px;margin-top:7px;flex-wrap:wrap}
+.stat{background:#241543;border:1px solid #5b439e;border-radius:10px;padding:4px 12px;font-size:16px}
+.stat b{color:#ffd166;font-size:19px}
+.intent{color:#ffb199;font-size:16px;margin-top:6px;letter-spacing:1px}
+.hand{display:flex;gap:10px;justify-content:center;min-height:168px;margin-top:8px;perspective:900px}
+.hand.foe{min-height:78px}
+.card{width:158px;height:168px;border-radius:14px;padding:9px 10px;position:relative;text-align:left;color:#1c1030;
+ background:linear-gradient(165deg,#fff6df,#f3dfae);border:3px solid #8a6d2f;box-shadow:0 10px 22px #000a;
+ transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+.card:hover:not(:disabled){transform:translateY(-14px) scale(1.04);box-shadow:0 18px 30px #000c,0 0 0 3px #ffd166}
+.card:disabled{filter:grayscale(.55) brightness(.72);cursor:not-allowed}
+.card .cost{position:absolute;top:-10px;left:-10px;width:42px;height:42px;border-radius:50%;background:#ffd166;
+ border:3px solid #7a5200;font-size:24px;font-weight:bold;display:flex;align-items:center;justify-content:center;color:#4a2f00}
+.card .suit{font-size:14px;letter-spacing:2px;font-weight:bold;padding-left:34px}
+.card .cname{font-size:18px;font-weight:bold;line-height:1.05;min-height:38px}
+.card .icon{font-size:32px;text-align:center;line-height:1.15}
+.card .power{font-size:27px;font-weight:bold;text-align:center}
+.card .ctext{font-size:13.5px;line-height:1.25;text-align:center}
+.card .key{position:absolute;bottom:5px;right:9px;font-size:12px;color:#7a5c1e}
+.card.back{width:66px;height:78px;background:repeating-linear-gradient(45deg,#2a1650 0 10px,#3b1d5e 10px 20px);
+ border-color:#ffd166;color:#ffd166;align-items:center;justify-content:center;font-size:40px}
+.mid{display:flex;gap:12px;align-items:stretch;margin-top:6px}
+#log{flex:1;background:#120a24d9;border:1px solid #4a3480;border-radius:14px;padding:8px 14px;font-size:15.5px;
+ height:62px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log div:last-child{color:#ffd166}
+.controls{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.bigbtn{background:linear-gradient(180deg,#ffb703,#fb8500);border:3px solid #7a5200;color:#2b1700;border-radius:14px;
+ font-size:21px;font-weight:bold;padding:12px 26px;letter-spacing:1px;box-shadow:0 6px 18px #0009}
+.bigbtn:hover{filter:brightness(1.1)}
+.ghost{background:#241543;color:#e8dcff;border:1px solid #6d4fc2;border-radius:12px;padding:8px 16px;font-size:15px}
+.chainbox{text-align:center;min-width:150px;background:#2b0f1c;border:2px solid #e63946;border-radius:14px;padding:8px}
+.chainbox .n{font-size:36px;font-weight:bold;color:#ff7b54;line-height:1}
+.chainbox .t{font-size:12px;letter-spacing:2px;color:#ffb199}
+.screen{text-align:center;padding-top:26px}
+.title{font-size:88px;letter-spacing:10px;color:#ffd166;text-shadow:0 0 34px #ff9f1c,0 4px 0 #7a2b00;line-height:1}
+.subtitle{font-size:22px;letter-spacing:7px;color:#cbb8ff;margin-top:6px}
+.fan{display:flex;justify-content:center;gap:0;margin:22px 0 6px}
+.fan .card{margin:0 -16px;pointer-events:none;height:190px}
+.fan .card:nth-child(1){transform:rotate(-14deg) translateY(16px)}
+.fan .card:nth-child(2){transform:rotate(-7deg) translateY(4px)}
+.fan .card:nth-child(4){transform:rotate(7deg) translateY(4px)}
+.fan .card:nth-child(5){transform:rotate(14deg) translateY(16px)}
+.howto{max-width:920px;margin:14px auto;background:#160d2acc;border:1px solid #6d4fc2;border-radius:16px;
+ padding:14px 22px;font-size:18px;line-height:1.5;text-align:left}
+.howto b{color:#ffd166}
+.wardens{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.warden{background:#1d1233;border:1px solid #6d4fc2;border-radius:14px;padding:10px 14px;min-width:196px}
+.warden .face{font-size:34px}.warden b{display:block;font-size:15px;letter-spacing:1px}
+.warden span{color:#cbb8ff;font-size:13px}
+.menu{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.verdict{font-size:92px;letter-spacing:8px;line-height:1}
+.win{color:#7be495;text-shadow:0 0 34px #2a9d4f}
+.loss{color:#ff5a3c;text-shadow:0 0 34px #e63946}
+.statgrid{display:flex;gap:12px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+.statgrid .stat{font-size:18px;padding:12px 20px}
+.statgrid .stat b{display:block;font-size:34px}
+.relics{display:flex;gap:14px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.relic{width:240px;background:linear-gradient(165deg,#2a1650,#160d2a);border:2px solid #ffd166;border-radius:16px;
+ color:#f5ecd7;padding:16px;font-size:16px}
+.relic:hover{transform:translateY(-6px)}
+.relic .icon{font-size:44px}.relic b{display:block;font-size:20px;color:#ffd166;margin:6px 0}
+.float{position:absolute;font-size:34px;font-weight:bold;pointer-events:none;animation:rise 1.15s ease-out forwards;
+ text-shadow:0 2px 6px #000;z-index:9}
+@keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-72px)}}
+.hurt{color:#ff5a3c}.heal{color:#7be495}.shield{color:#a8ddff}.poison{color:#b7f0c9}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:900px){.card{width:118px;height:168px}.card .cname{font-size:15px}.title{font-size:52px}.verdict{font-size:56px}}
+</style></head>
+<body><div id="app"></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
